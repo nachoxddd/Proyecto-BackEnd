@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle del Taller</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h1 class="mb-4">Detalle del Taller</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            {{ taller.nombre }}
+        </div>
+
+        <div class="card-body">
+            <p><strong>ID:</strong> {{ taller.id }}</p>
+            <p><strong>RUT:</strong> {{ taller.rut_empresa }}</p>
+            <p><strong>Dirección:</strong> {{ taller.direccion }}</p>
+            <p><strong>Teléfono:</strong> {{ taller.telefono }}</p>
+            <p><strong>Correo:</strong> {{ taller.email }}</p>
+
+            <p>
+                <strong>Tipo:</strong>
+                {% if taller.es_interno %}
+                    Taller Interno
+                {% else %}
+                    Taller Externo
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Encargado:</strong>
+                {{ taller.encargado|default:"Sin asignar" }}
+            </p>
+
+            <p>
+                <strong>Estado:</strong>
+                {% if taller.activo %}
+                    <span class="badge bg-success">Activo</span>
+                {% else %}
+                    <span class="badge bg-danger">Inactivo</span>
+                {% endif %}
+            </p>
+
+            <p><strong>Creado:</strong> {{ taller.created_at }}</p>
+            <p><strong>Actualizado:</strong> {{ taller.updated_at }}</p>
+
+            <a href="{% url 'editar_taller' taller.pk %}"
+               class="btn btn-warning">
+                Editar
+            </a>
+
+            <a href="{% url 'listado_talleres' %}"
+               class="btn btn-secondary">
+                Volver
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

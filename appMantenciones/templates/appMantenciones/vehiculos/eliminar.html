@@ -1,0 +1,34 @@
+
+{% extends "appMantenciones/plantilla_base.html" %}
+
+{% block titulo %}Eliminar Vehículo{% endblock %}
+
+{% block content %}
+
+<h2>Confirmar Eliminación</h2>
+
+<div class="alert alert-danger">
+    ¿Seguro que deseas eliminar el vehículo
+    <strong>{{ object.patente }}</strong>?
+</div>
+
+<p>
+    Si existen mantenciones, incidentes, asignaciones
+    o registros históricos asociados, la eliminación
+    será bloqueada.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">
+        Confirmar Eliminación
+    </button>
+
+    <a href="{% url 'listado_vehiculos' %}"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
+
+{% endblock %}

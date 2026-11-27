@@ -1,0 +1,71 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}Perfiles de Usuario{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Gestión de Perfiles</h2>
+
+{% if perms.appMantenciones.add_perfilusuario %}
+<a href="{% url 'crear_perfil' %}"
+   class="btn btn-success mb-3">
+    + Nuevo Perfil
+</a>
+{% endif %}
+
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Usuario</th>
+            <th>RUT</th>
+            <th>Rol</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for perfil in object_list %}
+        <tr>
+            <td>{{ perfil.usuario.username }}</td>
+            <td>{{ perfil.rut }}</td>
+            <td>{{ perfil.get_rol_display }}</td>
+            <td>
+                {% if perfil.activo %}
+                    <span class="badge bg-success">Sí</span>
+                {% else %}
+                    <span class="badge bg-danger">No</span>
+                {% endif %}
+            </td>
+            <td>
+                <div class="d-flex gap-1">
+                    <a href="{% url 'detalle_perfil' perfil.pk %}"
+                       class="btn btn-info btn-sm">Ver</a>
+
+                    {% if perms.appMantenciones.change_perfilusuario %}
+                    <a href="{% url 'editar_perfil' perfil.pk %}"
+                       class="btn btn-warning btn-sm">Editar</a>
+                    {% endif %}
+
+                    {% if perms.appMantenciones.delete_perfilusuario %}
+                    <a href="{% url 'eliminar_perfil' perfil.pk %}"
+                       class="btn btn-danger btn-sm">Eliminar</a>
+                    {% endif %}
+                </div>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">
+                No hay perfiles registrados.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

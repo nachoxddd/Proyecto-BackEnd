@@ -95,3 +95,14 @@ Ejemplo de endpoint:
 
 "http://127.0.0.1:8000/appMantenciones/talleres/"
 
+### Justificación técnica: modelo HistorialEstado
+
+El modelo `HistorialEstado` cumple una función de auditoría dentro del sistema de Control de Vehículos y Mantenciones.
+
+Por razones de integridad y trazabilidad, se implementan las vistas `ListView` y `DetailView` para consultar los registros históricos, pero no se habilitan `CreateView`, `UpdateView` ni `DeleteView` para su manipulación manual desde la interfaz web.
+
+La creación de registros de auditoría se realiza automáticamente al modificar estados mediante las vistas web de vehículos, mantenciones e incidentes.
+
+Esta restricción busca impedir que los usuarios alteren o eliminen información histórica y comprometan la confiabilidad de los registros.
+
+**Alcance actual:** el registro automático está implementado en las vistas web de actualización. La cobertura de modificaciones realizadas mediante API REST, Django Admin y otros procesos queda pendiente de integración.

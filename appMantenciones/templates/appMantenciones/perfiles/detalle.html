@@ -1,0 +1,44 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}Detalle del Perfil{% endblock %}
+
+{% block content %}
+
+<h2>Detalle del Perfil</h2>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <p><strong>Usuario:</strong>
+            {{ perfil.usuario.username }}
+        </p>
+        <p><strong>RUT:</strong>
+            {{ perfil.rut }}
+        </p>
+        <p><strong>Teléfono:</strong>
+            {{ perfil.telefono }}
+        </p>
+        <p><strong>Rol:</strong>
+            {{ perfil.get_rol_display }}
+        </p>
+        <p><strong>Clase de licencia:</strong>
+            {{ perfil.licencia_clase|default:"No registrada" }}
+        </p>
+        <p><strong>Vencimiento de licencia:</strong>
+            {{ perfil.fecha_vencimiento_licencia|date:"d-m-Y"|default:"No registrado" }}
+        </p>
+        <p><strong>Estado:</strong>
+            {% if perfil.activo %}Activo{% else %}Inactivo{% endif %}
+        </p>
+
+        {% if perms.appMantenciones.change_perfilusuario %}
+        <a href="{% url 'editar_perfil' perfil.pk %}"
+           class="btn btn-warning">Editar</a>
+        {% endif %}
+
+        <a href="{% url 'listado_perfiles' %}"
+           class="btn btn-secondary">Volver</a>
+    </div>
+</div>
+
+{% endblock %}

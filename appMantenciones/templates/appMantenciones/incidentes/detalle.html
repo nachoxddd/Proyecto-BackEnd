@@ -1,0 +1,70 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}Detalle del Incidente{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Incidente #{{ incidente.pk }}</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <p><strong>Vehículo:</strong>
+            {{ incidente.vehiculo }}
+        </p>
+
+        <p><strong>Reportado por:</strong>
+            {{ incidente.reportado_por }}
+        </p>
+
+        <p><strong>Fecha:</strong>
+            {{ incidente.fecha_incidente|date:"d-m-Y H:i" }}
+        </p>
+
+        <p><strong>Gravedad:</strong>
+            {{ incidente.get_gravedad_display }}
+        </p>
+
+        <p><strong>Ubicación:</strong>
+            {{ incidente.ubicacion }}
+        </p>
+
+        <p><strong>Descripción:</strong>
+            {{ incidente.descripcion }}
+        </p>
+
+        <p>
+            <strong>Estado:</strong>
+            {% if incidente.resuelto %}
+                <span class="badge bg-success">Resuelto</span>
+            {% else %}
+                <span class="badge bg-warning text-dark">Pendiente</span>
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>Privacidad:</strong>
+            {% if incidente.es_confidencial %}
+                Confidencial
+            {% else %}
+                Normal
+            {% endif %}
+        </p>
+
+        {% if perms.appMantenciones.change_incidente %}
+        <a href="{% url 'editar_incidente' incidente.pk %}"
+           class="btn btn-warning">
+            Editar
+        </a>
+        {% endif %}
+
+        <a href="{% url 'listado_incidentes' %}"
+           class="btn btn-secondary">
+            Volver
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

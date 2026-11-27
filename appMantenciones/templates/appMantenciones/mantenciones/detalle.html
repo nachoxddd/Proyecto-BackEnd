@@ -1,0 +1,74 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}Detalle de Mantención{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Orden de Mantención #{{ mantencion.pk }}</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <p><strong>Vehículo:</strong> {{ mantencion.vehiculo }}</p>
+        <p><strong>Taller:</strong> {{ mantencion.taller }}</p>
+        <p><strong>Tipo:</strong> {{ mantencion.get_tipo_display }}</p>
+        <p><strong>Estado:</strong> {{ mantencion.get_estado_display }}</p>
+
+        <p><strong>Ingreso:</strong>
+            {{ mantencion.fecha_ingreso|date:"d-m-Y" }}
+        </p>
+
+        <p><strong>Salida estimada:</strong>
+            {{ mantencion.fecha_salida_estimada|date:"d-m-Y" }}
+        </p>
+
+        <p><strong>Salida real:</strong>
+            {{ mantencion.fecha_salida_real|date:"d-m-Y"|default:"Pendiente" }}
+        </p>
+
+        <p><strong>Kilometraje de ingreso:</strong>
+            {{ mantencion.km_al_ingreso }} km
+        </p>
+
+        <p><strong>Trabajo realizado:</strong>
+            {{ mantencion.descripcion_trabajo }}
+        </p>
+
+        <p><strong>Incidente asociado:</strong>
+            {{ mantencion.incidente_asociado|default:"Ninguno" }}
+        </p>
+
+        {% if request.user.is_staff %}
+        <hr>
+        <h5>Información de costos</h5>
+
+        <p><strong>Repuestos:</strong>
+            ${{ mantencion.costo_repuestos }}
+        </p>
+
+        <p><strong>Mano de obra:</strong>
+            ${{ mantencion.costo_mano_obra }}
+        </p>
+
+        <p><strong>Costo total:</strong>
+            ${{ mantencion.costo_total }}
+        </p>
+        {% endif %}
+
+        {% if perms.appMantenciones.change_mantencion %}
+        <a href="{% url 'editar_mantencion' mantencion.pk %}"
+           class="btn btn-warning">
+            Editar
+        </a>
+        {% endif %}
+
+        <a href="{% url 'listado_mantenciones' %}"
+           class="btn btn-secondary">
+            Volver
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

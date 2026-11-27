@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eliminar Taller</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card border-danger shadow-sm">
+        <div class="card-body">
+
+            <h2 class="text-danger">Confirmar Eliminación</h2>
+
+            <p>
+                ¿Estás seguro de que deseas eliminar el taller
+                <strong>{{ object.nombre }}</strong>?
+            </p>
+
+            <p class="text-danger">
+                Esta acción eliminará permanentemente el registro.
+                Si tiene mantenciones asociadas, la eliminación
+                será bloqueada.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Sí, eliminar
+                </button>
+
+                <a href="{% url 'listado_talleres' %}"
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

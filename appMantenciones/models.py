@@ -1,7 +1,7 @@
 from django.db import models
 
 # Create your models here.
-from django.contrib.auth.models import User
+from django.conf import settings
 
 
 class PerfilUsuario(models.Model):
@@ -12,7 +12,7 @@ class PerfilUsuario(models.Model):
         ('AUDITOR', 'Auditor / Reportes'),
     ]
 
-    usuario = models.OneToOneField(User, on_delete=models.CASCADE, verbose_name='Usuario de Sistema')
+    usuario = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, verbose_name='Usuario de Sistema')
     rut = models.CharField('RUT', max_length=12, unique=True, null=False)
     telefono = models.CharField('Teléfono', max_length=20, null=False)
     rol = models.CharField('Perfil de Acceso', max_length=15, choices=ROLES, default='CONDUCTOR', null=False)
@@ -131,7 +131,7 @@ class Mantencion(models.Model):
     ]
 
     vehiculo = models.ForeignKey(Vehiculo, on_delete=models.CASCADE, verbose_name='Vehículo')
-    taller = models.ForeignKey(Taller, on_delete=models.CASCADE, verbose_name='Taller Asignado')
+    taller = models.ForeignKey(Taller, on_delete=models.PROTECT, verbose_name='Taller Asignado')
     incidente_asociado = models.ForeignKey(
         Incidente,
         on_delete=models.SET_NULL,

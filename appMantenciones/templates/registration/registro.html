@@ -1,0 +1,50 @@
+
+{% extends "appMantenciones/plantilla_base.html" %}
+
+{% block titulo %}Registro de Usuario{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Crear Cuenta</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    {% for campo in form %}
+        <div class="mb-3">
+
+            <label for="{{ campo.id_for_label }}"
+                   class="form-label">
+                {{ campo.label }}
+            </label>
+
+            {{ campo }}
+
+            {% if campo.help_text %}
+                <div class="form-text">
+                    {{ campo.help_text }}
+                </div>
+            {% endif %}
+
+            {% for error in campo.errors %}
+                <div class="text-danger small">
+                    {{ error }}
+                </div>
+            {% endfor %}
+
+        </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-success w-100">
+        Registrarse
+    </button>
+</form>
+
+<p class="text-center mt-3">
+    ¿Ya tienes una cuenta?
+    <a href="{% url 'login' %}">Iniciar sesión</a>
+</p>
+
+{% endblock %}

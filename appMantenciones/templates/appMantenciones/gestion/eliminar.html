@@ -1,0 +1,38 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block content %}
+
+<div class="card border-danger">
+    <div class="card-body">
+
+        <h2 class="text-danger">{{ titulo }}</h2>
+
+        <p>¿Confirmas que deseas eliminar este registro?</p>
+
+        <p><strong>{{ object }}</strong></p>
+
+        <div class="alert alert-warning">
+            La eliminación será bloqueada si existen
+            relaciones históricas protegidas.
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                Confirmar eliminación
+            </button>
+
+            <a href="{% url volver %}"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

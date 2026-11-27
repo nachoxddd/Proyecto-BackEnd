@@ -1,0 +1,53 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}Detalle de Auditoría{% endblock %}
+
+{% block content %}
+
+<h2>Registro de Auditoría #{{ registro.pk }}</h2>
+
+<div class="card mt-3">
+    <div class="card-body">
+
+        <p><strong>Fecha:</strong>
+            {{ registro.created_at|date:"d-m-Y H:i:s" }}
+        </p>
+
+        <p><strong>Entidad:</strong>
+            {{ registro.get_entidad_afectada_display }}
+        </p>
+
+        <p><strong>Vehículo:</strong>
+            {{ registro.vehiculo|default:"No asociado" }}
+        </p>
+
+        <p><strong>Mantención:</strong>
+            {{ registro.mantencion|default:"No asociada" }}
+        </p>
+
+        <p><strong>Estado anterior:</strong>
+            {{ registro.estado_anterior }}
+        </p>
+
+        <p><strong>Estado nuevo:</strong>
+            {{ registro.estado_nuevo }}
+        </p>
+
+        <p><strong>Responsable:</strong>
+            {{ registro.usuario_responsable|default:"Sistema" }}
+        </p>
+
+        <p><strong>Motivo:</strong>
+            {{ registro.motivo_cambio }}
+        </p>
+
+        <a href="{% url 'listado_historial' %}"
+           class="btn btn-secondary">
+            Volver al historial
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

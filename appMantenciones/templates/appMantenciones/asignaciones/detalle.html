@@ -1,0 +1,54 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}Detalle de Asignación{% endblock %}
+
+{% block content %}
+
+<h2>Detalle de Asignación #{{ asignacion.pk }}</h2>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <p><strong>Vehículo:</strong>
+            {{ asignacion.vehiculo }}
+        </p>
+        <p><strong>Conductor:</strong>
+            {{ asignacion.conductor }}
+        </p>
+        <p><strong>Fecha de salida:</strong>
+            {{ asignacion.fecha_inicio|date:"d-m-Y H:i" }}
+        </p>
+        <p><strong>Fecha de regreso:</strong>
+            {{ asignacion.fecha_termino|date:"d-m-Y H:i"|default:"Pendiente" }}
+        </p>
+        <p><strong>Kilometraje inicial:</strong>
+            {{ asignacion.km_inicial }} km
+        </p>
+        <p><strong>Kilometraje final:</strong>
+            {{ asignacion.km_final|default_if_none:"Pendiente" }}
+        </p>
+        <p><strong>Destino o motivo:</strong>
+            {{ asignacion.destino_motivo }}
+        </p>
+        <p><strong>Observaciones:</strong>
+            {{ asignacion.observaciones|default:"Sin observaciones" }}
+        </p>
+        <p><strong>Estado:</strong>
+            {% if asignacion.activa %}
+                En curso
+            {% else %}
+                Finalizada
+            {% endif %}
+        </p>
+
+        {% if perms.appMantenciones.change_asignacionvehiculo %}
+        <a href="{% url 'editar_asignacion' asignacion.pk %}"
+           class="btn btn-warning">Editar</a>
+        {% endif %}
+
+        <a href="{% url 'listado_asignaciones' %}"
+           class="btn btn-secondary">Volver</a>
+    </div>
+</div>
+
+{% endblock %}

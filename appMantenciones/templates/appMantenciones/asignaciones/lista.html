@@ -1,0 +1,74 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}Asignaciones{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Asignaciones de Vehículos</h2>
+
+{% if perms.appMantenciones.add_asignacionvehiculo %}
+<a href="{% url 'crear_asignacion' %}"
+   class="btn btn-success mb-3">
+    + Nueva Asignación
+</a>
+{% endif %}
+
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Vehículo</th>
+            <th>Conductor</th>
+            <th>Salida</th>
+            <th>Regreso</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for asignacion in object_list %}
+        <tr>
+            <td>{{ asignacion.vehiculo.patente }}</td>
+            <td>{{ asignacion.conductor.usuario.username }}</td>
+            <td>{{ asignacion.fecha_inicio|date:"d-m-Y H:i" }}</td>
+            <td>
+                {{ asignacion.fecha_termino|date:"d-m-Y H:i"|default:"Pendiente" }}
+            </td>
+            <td>
+                {% if asignacion.activa %}
+                    <span class="badge bg-success">En curso</span>
+                {% else %}
+                    <span class="badge bg-secondary">Finalizada</span>
+                {% endif %}
+            </td>
+            <td>
+                <div class="d-flex gap-1">
+                    <a href="{% url 'detalle_asignacion' asignacion.pk %}"
+                       class="btn btn-info btn-sm">Ver</a>
+
+                    {% if perms.appMantenciones.change_asignacionvehiculo %}
+                    <a href="{% url 'editar_asignacion' asignacion.pk %}"
+                       class="btn btn-warning btn-sm">Editar</a>
+                    {% endif %}
+
+                    {% if perms.appMantenciones.delete_asignacionvehiculo %}
+                    <a href="{% url 'eliminar_asignacion' asignacion.pk %}"
+                       class="btn btn-danger btn-sm">Eliminar</a>
+                    {% endif %}
+                </div>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">
+                No hay asignaciones registradas.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

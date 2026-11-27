@@ -1,0 +1,56 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}Historial de Estados{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Historial de Estados</h2>
+
+<p class="text-muted">
+    Registro de auditoría de los cambios realizados en el sistema.
+</p>
+
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Fecha</th>
+            <th>Entidad</th>
+            <th>Estado anterior</th>
+            <th>Estado nuevo</th>
+            <th>Responsable</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for registro in object_list %}
+        <tr>
+            <td>{{ registro.created_at|date:"d-m-Y H:i" }}</td>
+            <td>{{ registro.get_entidad_afectada_display }}</td>
+            <td>{{ registro.estado_anterior }}</td>
+            <td>{{ registro.estado_nuevo }}</td>
+            <td>
+                {{ registro.usuario_responsable|default:"Sistema" }}
+            </td>
+            <td>
+                <a href="{% url 'detalle_historial' registro.pk %}"
+                   class="btn btn-info btn-sm">
+                    Ver detalle
+                </a>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">
+                No hay registros de auditoría.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

@@ -135,3 +135,65 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+# CONFIGURACIÓN DE AUTENTICACIÓN
+
+# Página a la que se redirige para iniciar sesión
+LOGIN_URL = 'login'
+
+# Página de destino después de iniciar sesión
+LOGIN_REDIRECT_URL = 'bienvenida'
+
+# Página de destino después de cerrar sesión
+LOGOUT_REDIRECT_URL = 'login'
+
+
+# CONFIGURACIÓN DE SESIONES
+
+# Duración máxima de una sesión: 1 hora
+SESSION_COOKIE_AGE = 3600
+
+# Finalizar sesión al cerrar el navegador
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+# Almacenar las sesiones en MySQL
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+
+
+# SEGURIDAD DE LA API REST
+
+
+# CONFIGURACIÓN GLOBAL DE DJANGO REST FRAMEWORK
+
+REST_FRAMEWORK = {
+
+    # Autenticación y permisos
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAdminUser',
+    ],
+
+    # Formato de salida para fecha y hora
+    'DATETIME_FORMAT': '%Y-%m-%d %H:%M:%S',
+
+    # Formatos aceptados para ingresar fecha y hora
+    'DATETIME_INPUT_FORMATS': [
+        '%d-%m-%Y %H:%M:%S',
+        '%d-%m-%Y',
+        'iso-8601',
+    ],
+
+    # Formato de salida para fechas
+    'DATE_FORMAT': '%d-%m-%Y',
+
+    # Formatos aceptados para ingresar fechas
+    'DATE_INPUT_FORMATS': [
+        '%d-%m-%Y',
+        'iso-8601',
+    ],
+}
+
