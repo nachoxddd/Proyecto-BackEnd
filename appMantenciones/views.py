@@ -409,7 +409,9 @@ class MantencionUpdateView(
 
 
     def form_valid(self, form):
-        estado_anterior = self.object.estado
+        estado_anterior = Mantencion.objects.values_list(
+    'estado', flat=True
+).get(pk=self.object.pk)
 
         with transaction.atomic():
             respuesta = super().form_valid(form)
@@ -526,6 +528,7 @@ class IncidenteCreateView(
     }
 
 
+
 class IncidenteUpdateView(
     LoginRequiredMixin,
     PermissionRequiredMixin,
@@ -543,41 +546,39 @@ class IncidenteUpdateView(
         'volver': 'listado_incidentes'
     }
 
+    def form_valid(self, form):
+        # Consultar el estado guardado en la base de datos
+        estado_anterior = Incidente.objects.values_list(
+            'resuelto', flat=True
+        ).get(pk=self.object.pk)
 
-    
-def form_valid(self, form):
+        with transaction.atomic():
+            # Guardar los cambios del incidente
+            respuesta = super().form_valid(form)
 
-    # Consultar el estado anterior del incidente
-    estado_anterior = Incidente.objects.values_list(
-        'resuelto', flat=True
-    ).get(pk=self.object.pk)
-
-    with transaction.atomic():
-
-        respuesta = super().form_valid(form)
-
-        if estado_anterior != self.object.resuelto:
-
-            HistorialEstado.objects.create(
-                entidad_afectada='INCIDENTE',
-                vehiculo=self.object.vehiculo,
-                usuario_responsable=PerfilUsuario.objects.filter(
-                    usuario=self.request.user
-                ).first(),
-                estado_anterior=(
-                    'RESUELTO' if estado_anterior else 'PENDIENTE'
-                ),
-                estado_nuevo=(
-                    'RESUELTO' if self.object.resuelto else 'PENDIENTE'
-                ),
-                motivo_cambio=(
-                    f'Cambio de estado del incidente '
-                    f'#{self.object.pk} desde la gestión web.'
+            # Registrar solamente si cambió su estado
+            if estado_anterior != self.object.resuelto:
+                HistorialEstado.objects.create(
+                    entidad_afectada='INCIDENTE',
+                    vehiculo=self.object.vehiculo,
+                    usuario_responsable=PerfilUsuario.objects.filter(
+                        usuario=self.request.user
+                    ).first(),
+                    estado_anterior=(
+                        'RESUELTO' if estado_anterior
+                        else 'PENDIENTE'
+                    ),
+                    estado_nuevo=(
+                        'RESUELTO' if self.object.resuelto
+                        else 'PENDIENTE'
+                    ),
+                    motivo_cambio=(
+                        f'Cambio de estado del incidente '
+                        f'#{self.object.pk} desde la gestión web.'
+                    )
                 )
-            )
 
-    return respuesta
-
+        return respuesta
 
 
 
