@@ -106,3 +106,50 @@ La creación de registros de auditoría se realiza automáticamente al modificar
 Esta restricción busca impedir que los usuarios alteren o eliminen información histórica y comprometan la confiabilidad de los registros.
 
 **Alcance actual:** el registro automático está implementado en las vistas web de actualización. La cobertura de modificaciones realizadas mediante API REST, Django Admin y otros procesos queda pendiente de integración.
+
+
+
+## Evaluación N.º 4: Seguridad y documentación de API
+
+### Autenticación y sesiones
+
+- Inicio y cierre de sesión mediante Django.
+- Autenticación basada en sesiones.
+- Duración de sesión configurada en 3600 segundos.
+- Almacenamiento de sesiones en la base de datos.
+- Protección de vistas mediante LoginRequiredMixin.
+
+### Grupos y permisos
+
+- Administración de grupos desde la aplicación web.
+- Asignación de usuarios y permisos a grupos.
+- Protección de operaciones CRUD mediante PermissionRequiredMixin.
+- Visibilidad de acciones según los permisos del usuario.
+- Página personalizada de error HTTP 403.
+- Administración de grupos restringida a superusuarios.
+
+Ruta de administración de grupos:
+
+http://127.0.0.1:8000/appMantenciones/gestion/grupos/
+
+### Documentación de API REST
+
+Se utiliza drf-yasg para generar automáticamente
+la documentación OpenAPI 2.0 de la API REST.
+
+- Swagger: http://127.0.0.1:8000/swagger/
+- ReDoc: http://127.0.0.1:8000/redoc/
+
+Swagger permite ejecutar solicitudes HTTP desde el navegador.
+ReDoc permite consultar los endpoints, parámetros y respuestas.
+
+La API REST y su documentación están restringidas
+a usuarios administrativos.
+
+### Seguridad de credenciales
+
+Las credenciales de MySQL y SECRET_KEY se almacenan
+en variables de entorno.
+
+El archivo .env y el entorno virtual se excluyen
+del repositorio mediante .gitignore.

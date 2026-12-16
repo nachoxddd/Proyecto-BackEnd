@@ -1,4 +1,6 @@
 from django.shortcuts import render, redirect
+from django.contrib.auth.models import Group
+from .forms import FormularioGrupo
 from django.contrib import messages
 from django.db import transaction
 from django.contrib.auth.mixins import UserPassesTestMixin
@@ -896,3 +898,38 @@ class HistorialDetailView(
     model = HistorialEstado
     template_name = 'appMantenciones/historial/detalle.html'
     context_object_name = 'registro'
+
+
+# =============================================
+# ADMINISTRACION DE GRUPOS Y PERMISOS
+# =============================================
+
+class GrupoBaseMixin(LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin):
+    model = Group
+    success_url = reverse_lazy('listado_grupos')
+
+    def test_func(self):
+        return self.request.user.is_superuser
+
+
+class ListadoGrupos(GrupoBaseMixin, ListView):
+    permission_required = 'auth.view_group'
+    template_name = 'appMantenciones/grupos/lista_grupos.html'
+    ordering = ['name']
+
+
+class CrearGrupo(GrupoBaseMixin, CreateView):
+    permission_required = 'auth.add_group'
+    form_class = FormularioGrupo
+    template_name = 'appMantenciones/grupos/formulario_grupo.html'
+
+
+class ActualizarGrupo(GrupoBaseMixin, UpdateView):
+    permission_required = 'auth.change_group'
+    form_class = FormularioGrupo
+    template_name = 'appMantenciones/grupos/formulario_grupo.html'
+
+
+class EliminarGrupo(GrupoBaseMixin, DeleteView):
+    permission_required = 'auth.delete_group'
+    template_name = 'appMantenciones/grupos/eliminar_grupo.html'

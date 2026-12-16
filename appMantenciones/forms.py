@@ -1,5 +1,7 @@
 from .models import AsignacionVehiculo, PerfilUsuario, Vehiculo
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
+from django.db import transaction
 from django import forms
 from .models import Taller
 from decimal import Decimal
@@ -601,3 +603,57 @@ class PerfilUsuarioForm(forms.ModelForm):
         self.fields['fecha_vencimiento_licencia'].input_formats = [
             '%Y-%m-%d'
         ]
+
+# =============================================
+# FORMULARIO DE GRUPOS Y PERMISOS
+# =============================================
+
+class FormularioGrupo(forms.ModelForm):
+
+    permissions = forms.ModelMultipleChoiceField(
+        queryset=Permission.objects.all(),
+        required=False,
+        label='Permisos',
+        widget=forms.CheckboxSelectMultiple
+    )
+
+    usuarios = forms.ModelMultipleChoiceField(
+        queryset=get_user_model().objects.all(),
+        required=False,
+        label='Usuarios',
+        widget=forms.CheckboxSelectMultiple
+    )
+
+    class Meta:
+        model = Group
+        fields = ['name', 'permissions']
+
+        labels = {
+            'name': 'Nombre del grupo'
+        }
+
+        widgets = {
+            'name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Nombre del grupo'
+            })
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance.pk:
+            self.fields['usuarios'].initial = (
+                self.instance.user_set.all()
+            )
+
+    @transaction.atomic
+    def save(self, commit=True):
+        grupo = super().save(commit=commit)
+
+        if commit:
+            grupo.user_set.set(
+                self.cleaned_data['usuarios']
+            )
+
+        return grupo

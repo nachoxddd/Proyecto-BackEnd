@@ -1,0 +1,53 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}Administrar grupo{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Administrar grupo</h2>
+
+<form method="post" class="card p-4 shadow-sm">
+
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="mb-3">
+        {{ form.name.label_tag }}
+        {{ form.name }}
+        {{ form.name.errors }}
+    </div>
+
+    <div class="mb-3">
+        <h5>Permisos del grupo</h5>
+
+        <div class="border rounded p-3"
+             style="max-height: 350px; overflow-y: auto;">
+            {{ form.permissions }}
+        </div>
+
+        {{ form.permissions.errors }}
+    </div>
+
+    <div class="mb-3">
+        <h5>Usuarios del grupo</h5>
+
+        <div class="border rounded p-3">
+            {{ form.usuarios }}
+        </div>
+
+        {{ form.usuarios.errors }}
+    </div>
+
+    <div>
+        <button type="submit" class="btn btn-success">
+            Guardar
+        </button>
+
+        <a href="{% url 'listado_grupos' %}"
+           class="btn btn-secondary">Cancelar</a>
+    </div>
+
+</form>
+
+{% endblock %}

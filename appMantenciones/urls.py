@@ -93,5 +93,15 @@ path('gestion/perfiles/<int:pk>/eliminar/',views.PerfilDeleteView.as_view(),name
 path('gestion/historial/',views.HistorialListView.as_view(),name='listado_historial'),
 path('gestion/historial/<int:pk>/',views.HistorialDetailView.as_view(),name='detalle_historial'),
 
+
+# CRUD DE GRUPOS Y PERMISOS
+
+path('gestion/grupos/', views.ListadoGrupos.as_view(), name='listado_grupos'),
+path('gestion/grupos/nuevo/', views.CrearGrupo.as_view(), name='crear_grupo'),
+path('gestion/grupos/<int:pk>/editar/', views.ActualizarGrupo.as_view(), name='editar_grupo'),
+path('gestion/grupos/<int:pk>/eliminar/', views.EliminarGrupo.as_view(), name='eliminar_grupo'),
+
+
+
     # Rutas de la API REST
     path('', include(enrutador.urls)),]

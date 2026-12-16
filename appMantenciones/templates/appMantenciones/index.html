@@ -38,8 +38,18 @@
                     {% endif %}
 
                     {% if request.user.is_staff and perms.appMantenciones.view_historialestado %}
-                    <li class="nav-item"><a class="nav-link" href="{% url 'listado_historial' %}">Auditoría</a>                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'listado_historial' %}">Auditoría</a> </li>
                     {% endif %}
+
+
+                    {% if request.user.is_superuser %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listado_grupos' %}">
+                            Grupos y permisos
+                        </a>
+                    </li>
+                    {% endif %}
+
 
                     {% if request.user.is_authenticated %}
                     <li class="nav-item"><span class="nav-link text-white">Usuario: {{ request.user.username }}</span>

@@ -21,9 +21,11 @@
                 Volver al inicio
             </a>
 
+            {% if perms.appMantenciones.add_taller %}
             <a href="{% url 'crear_taller' %}" class="btn btn-success">
                 + Registrar Taller
             </a>
+            {% endif %}
 
         </div>
 
@@ -71,27 +73,40 @@
                                     Ver
                                 </a>
 
+                                {% if perms.appMantenciones.change_taller %}
                                 <a href="{% url 'editar_taller' taller.pk %}" class="btn btn-warning btn-sm">
                                     Editar
                                 </a>
+                                {% endif %}
 
 
                                 <button type="button" class="btn btn-secondary btn-sm cambiar-estado"
                                     data-url="{% url 'cambiar_estado_taller' taller.pk %}"
                                     data-current="{% if taller.activo %}true{% else %}false{% endif %}">
 
-                                    {% if taller.activo %}
-                                    Deshabilitar
-                                    {% else %}
-                                    Habilitar
+
+                                    {% if perms.appMantenciones.change_taller %}
+                                    <button type="button" class="btn btn-secondary btn-sm cambiar-estado"
+                                        data-url="{% url 'cambiar_estado_taller' taller.pk %}"
+                                        data-current="{% if taller.activo %}true{% else %}false{% endif %}">
+
+                                        {% if taller.activo %}
+                                        Deshabilitar
+                                        {% else %}
+                                        Habilitar
+                                        {% endif %}
+
+                                    </button>
                                     {% endif %}
 
-                                </button>
 
 
-                                <a href="{% url 'eliminar_taller' taller.pk %}" class="btn btn-danger btn-sm">
-                                    Eliminar
-                                </a>
+
+                                    {% if perms.appMantenciones.delete_taller %}
+                                    <a href="{% url 'eliminar_taller' taller.pk %}" class="btn btn-danger btn-sm">
+                                        Eliminar
+                                    </a>
+                                    {% endif %}
 
                             </div>
                         </td>

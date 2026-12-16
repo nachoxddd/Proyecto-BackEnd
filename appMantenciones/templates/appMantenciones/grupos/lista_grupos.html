@@ -1,0 +1,47 @@
+
+{% extends "appMantenciones/gestion_base.html" %}
+
+{% block titulo %}Grupos y permisos{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+    <h2>Grupos y permisos</h2>
+    <a href="{% url 'crear_grupo' %}" class="btn btn-primary">
+        Nuevo grupo
+    </a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Grupo</th>
+            <th>Usuarios</th>
+            <th>Permisos</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for grupo in object_list %}
+        <tr>
+            <td>{{ grupo.name }}</td>
+            <td>{{ grupo.user_set.count }}</td>
+            <td>{{ grupo.permissions.count }}</td>
+            <td>
+                <a href="{% url 'editar_grupo' grupo.pk %}"
+                   class="btn btn-warning btn-sm">Editar</a>
+
+                <a href="{% url 'eliminar_grupo' grupo.pk %}"
+                   class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No existen grupos registrados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
